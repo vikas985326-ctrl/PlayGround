@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#101a18">
+  <link rel="icon" href="data:,">
+  <title>Village Guardian: Survival</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world" aria-label="Village Guardian game world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">✦</div><div><div class="brand-name">VILLAGE <b>GUARDIAN</b></div><div class="brand-sub">THE LAST LIGHT · SURVIVAL JOURNAL</div></div></div>
+      <div class="top-meta"><div class="day-chip"><span class="sun-icon" id="weather-icon">☀</span><span id="day-label">DAY 01</span><i></i><span id="clock-label">08:00</span></div><div class="weather-label" id="weather-label">CLEAR SKIES</div></div>
+      <button class="icon-btn" id="sound-btn" title="Toggle sound" aria-label="Toggle sound">♫</button>
+    </header>
+    <section class="status-panel glass">
+      <div class="hero-row"><div class="portrait">♙<span class="portrait-dot"></span></div><div class="hero-info"><strong>Wayfarer</strong><small>Village protector <span id="level-label">· LV 1</span></small></div><div class="coin"><span>◈</span> <b id="coin-count">24</b></div></div>
+      <div class="stat"><div><span>♥</span> VITALITY</div><b id="health-text">100 / 100</b><div class="meter"><i id="health-bar" class="health"></i></div></div>
+      <div class="stat"><div><span>◒</span> STAMINA</div><b id="stamina-text">100 / 100</b><div class="meter"><i id="stamina-bar" class="stamina"></i></div></div>
+      <div class="stat compact"><div><span>♨</span> NEEDS</div></div>
+      <div class="need"><span>Hunger</span><div class="meter"><i id="hunger-bar" class="hunger"></i></div><b id="hunger-text">88%</b></div>
+      <div class="need"><span>Thirst</span><div class="meter"><i id="thirst-bar" class="thirst"></i></div><b id="thirst-text">82%</b></div>
+      <div class="need"><span>Energy</span><div class="meter"><i id="energy-bar" class="energy"></i></div><b id="energy-text">94%</b></div>
+      <div class="equipment"><span class="equip-icon">⚔</span><div><small>EQUIPPED</small><strong>Oak longsword</strong></div><b id="durability-label">92%</b></div>
+    </section>
+    <section class="quest-card glass"><div class="quest-kicker"><span class="pulse"></span> VILLAGE WATCH <span id="threat-label">QUIET</span></div><strong id="quest-title">A place worth protecting</strong><p id="quest-copy">The old road leads beyond the lanterns. Gather what you need, and keep an eye on the treeline.</p><div class="quest-progress"><i id="defense-progress"></i></div><div class="quest-footer"><span>SETTLEMENT SAFETY</span><b id="safety-label">STEADY</b></div></section>
+    <div class="objective-toast" id="toast"><span>✦</span><div><b>VILLAGE JOURNAL</b><small id="toast-text">Find the blacksmith or gather supplies nearby.</small></div></div>
+    <div class="interaction" id="interaction"><span class="keycap">E</span><span id="interaction-text">Interact</span></div>
+    <div class="controls-hint"><span>WASD</span> MOVE <i></i><span>SPACE</span> DODGE <i></i><span>CLICK</span> STRIKE <i></i><span>E</span> INTERACT</div>
+    <div class="mini-map"><canvas id="map" width="150" height="150"></canvas><div class="map-caption"><span>✦</span> BRACKENHOLLOW <b>N</b></div></div>
+    <div class="bottom-left"><div class="hotbar glass"><button class="slot" data-slot="1"><span class="slot-key">1</span><span class="item-icon">🍞</span><small>Trail bread</small><b id="bread-count">2</b></button><button class="slot" data-slot="2"><span class="slot-key">2</span><span class="item-icon">◉</span><small>Water flask</small><b id="water-count">2</b></button><button class="slot" data-slot="3"><span class="slot-key">3</span><span class="item-icon">✚</span><small>Herb tonic</small><b id="tonic-count">1</b></button><button class="slot" id="inventory-btn"><span class="slot-key">I</span><span class="item-icon">▤</span><small>Satchel</small><b>›</b></button></div><button class="journal-btn glass" id="journal-btn"><span>☷</span> JOURNAL <small>J</small></button></div>
+    <div class="mobile-controls"><div class="dpad"><button data-move="up">▲</button><div><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div></div><div class="touch-actions"><button id="touch-dodge">DODGE</button><button id="touch-attack">⚔</button><button id="touch-interact">E</button></div></div>
+    <div class="modal hidden" id="modal"><div class="modal-card glass"><button class="close-btn" id="close-modal">×</button><div class="modal-kicker">BRACKENHOLLOW · SETTLEMENT</div><h2 id="modal-title">The village</h2><p id="modal-desc">A warm light against the wild.</p><div id="modal-content"></div></div></div>
+    <div class="screen-flash" id="flash"></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
